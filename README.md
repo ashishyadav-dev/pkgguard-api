@@ -2,6 +2,12 @@
 
 A **No-AI** production-style REST API built with **FastAPI**, **PostgreSQL**, **SQLAlchemy**, **httpx**, and **Docker**. Developers register projects, manage or bulk-import dependencies (`requirements.txt`), run asynchronous security vulnerability scans against the public **OSV.dev** API, and inspect persisted scan history.
 
+## Live Deployment (Railway)
+
+- **Base URL:** https://pkgguard-api-production.up.railway.app
+- **Swagger UI:** https://pkgguard-api-production.up.railway.app/docs
+- **Health Check:** https://pkgguard-api-production.up.railway.app/health
+
 ---
 
 ## Tech Stack
