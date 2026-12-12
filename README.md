@@ -6,6 +6,7 @@ A **No-AI** production-style REST API built with **FastAPI**, **PostgreSQL**, **
 
 - **Base URL:** https://pkgguard-api-production.up.railway.app
 - **Swagger UI:** https://pkgguard-api-production.up.railway.app/docs
+- **OpenAPI JSON:** https://pkgguard-api-production.up.railway.app/openapi.json
 - **Health Check:** https://pkgguard-api-production.up.railway.app/health
 
 ---
@@ -90,25 +91,30 @@ uvicorn app:app --reload
 | `POST` | `/projects/{project_id}/scan` | Run async OSV.dev scan & save report to PostgreSQL |
 | `GET` | `/projects/{project_id}/scans` | List persisted scan reports (newest first) |
 
-### Quick `curl` Walkthrough
+### Quick `curl` Walkthrough (Live API)
 
 ```bash
+# 0. Health check
+curl https://pkgguard-api-production.up.railway.app/health
+
 # 1. Create a project
-curl -X POST http://127.0.0.1:8000/projects \
+curl -X POST https://pkgguard-api-production.up.railway.app/projects \
   -H "Content-Type: application/json" \
   -d '{"project_name": "demo-app", "description": "Capstone service"}'
 
 # 2. Add a package with a known older version
-curl -X POST http://127.0.0.1:8000/projects/1/packages \
+curl -X POST https://pkgguard-api-production.up.railway.app/projects/1/packages \
   -H "Content-Type: application/json" \
   -d '{"name": "jinja2", "version": "3.1.4", "ecosystem": "PyPI"}'
 
 # 3. Run vulnerability scan
-curl -X POST http://127.0.0.1:8000/projects/1/scan
+curl -X POST https://pkgguard-api-production.up.railway.app/projects/1/scan
 
 # 4. Fetch persisted scan history
-curl http://127.0.0.1:8000/projects/1/scans
+curl https://pkgguard-api-production.up.railway.app/projects/1/scans
 ```
+
+*(For local testing, replace `https://pkgguard-api-production.up.railway.app` with `http://127.0.0.1:8000`.)*
 
 ---
 
